@@ -243,7 +243,7 @@ public class TeamValidator {
 		Assert.notNull( command, "RemoveCasesFromTeamCommand should not be null" );
 		Assert.notNull( command.getTeamId(), "RemoveCasesFromTeamCommand identifier should not be null" );
 		Assert.notNull( command.getRemoveFrom(), "RemoveCasesFromTeamCommand removeFrom attribute should not be null" );
-		Assert.notNull( command.getRemoveFrom().getCaseId(), "RemoveCasesFromTeamCommand removeFrom attribubte identifier should not be null" );
+		Assert.notNull( command.getRemoveFrom().getCase_Id(), "RemoveCasesFromTeamCommand removeFrom attribubte identifier should not be null" );
 	}
 	
 	/**

@@ -235,7 +235,7 @@ public class ContractValidator {
 		Assert.notNull( command, "RemoveCasesFromContractCommand should not be null" );
 		Assert.notNull( command.getContractId(), "RemoveCasesFromContractCommand identifier should not be null" );
 		Assert.notNull( command.getRemoveFrom(), "RemoveCasesFromContractCommand removeFrom attribute should not be null" );
-		Assert.notNull( command.getRemoveFrom().getCaseId(), "RemoveCasesFromContractCommand removeFrom attribubte identifier should not be null" );
+		Assert.notNull( command.getRemoveFrom().getCase_Id(), "RemoveCasesFromContractCommand removeFrom attribubte identifier should not be null" );
 	}
 	
 

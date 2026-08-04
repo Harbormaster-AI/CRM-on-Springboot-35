@@ -442,11 +442,11 @@ public class UserEntityProjector implements EntityProjector<User>{
      * @param	addTo		childType
      * @return	User
      */
-    public User addToOwnedCases( UUID parentId, Case addTo ) {
+    public User addToOwnedCases( UUID parentId, Case_ addTo ) {
 	    LOGGER.info("handling AssignOwnedCasesToUserEvent - " );
 	    
 	    User parentEntity = repository.findById(parentId).get();
-	    Case child = registry.project( Case.class, addTo.getCaseId());
+	    Case_ child = registry.project( Case_.class, addTo.getCase_Id());
 	    
 	    parentEntity.getOwnedCases().add( child );
 
@@ -466,11 +466,11 @@ public class UserEntityProjector implements EntityProjector<User>{
      * @param	removeFrom	childType
      * @return	User
      */
-	public User removeFromOwnedCases( UUID parentId, Case removeFrom ) {
+	public User removeFromOwnedCases( UUID parentId, Case_ removeFrom ) {
 	    LOGGER.info("handling RemoveOwnedCasesFromUserEvent " );
 	
 	    User parentEntity = repository.findById(parentId).get();
-	    Case child = registry.project( Case.class, removeFrom.getCaseId());
+	    Case_ child = registry.project( Case_.class, removeFrom.getCase_Id());
 	    
 	    parentEntity.getOwnedCases().remove( child );
 	

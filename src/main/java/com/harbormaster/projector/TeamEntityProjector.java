@@ -348,11 +348,11 @@ public class TeamEntityProjector implements EntityProjector<Team>{
      * @param	addTo		childType
      * @return	Team
      */
-    public Team addToCases( UUID parentId, Case addTo ) {
+    public Team addToCases( UUID parentId, Case_ addTo ) {
 	    LOGGER.info("handling AssignCasesToTeamEvent - " );
 	    
 	    Team parentEntity = repository.findById(parentId).get();
-	    Case child = registry.project( Case.class, addTo.getCaseId());
+	    Case_ child = registry.project( Case_.class, addTo.getCase_Id());
 	    
 	    parentEntity.getCases().add( child );
 
@@ -372,11 +372,11 @@ public class TeamEntityProjector implements EntityProjector<Team>{
      * @param	removeFrom	childType
      * @return	Team
      */
-	public Team removeFromCases( UUID parentId, Case removeFrom ) {
+	public Team removeFromCases( UUID parentId, Case_ removeFrom ) {
 	    LOGGER.info("handling RemoveCasesFromTeamEvent " );
 	
 	    Team parentEntity = repository.findById(parentId).get();
-	    Case child = registry.project( Case.class, removeFrom.getCaseId());
+	    Case_ child = registry.project( Case_.class, removeFrom.getCase_Id());
 	    
 	    parentEntity.getCases().remove( child );
 	

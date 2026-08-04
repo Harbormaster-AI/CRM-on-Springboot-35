@@ -410,20 +410,20 @@ data class ContractFetchOneSummary(@Id var contractId : UUID? = null) {
 
 
 // -----------------------------------------
-// Case Queries 
+// Case_ Queries 
 // -----------------------------------------
 
-data class LoadCaseFilter(val caseId :  UUID? = null )
+data class LoadCase_Filter(val case_Id :  UUID? = null )
 
-class FindCaseQuery(val filter: LoadCaseFilter = LoadCaseFilter()) {
-    override fun toString(): String = "LoadCaseQuery"
+class FindCase_Query(val filter: LoadCase_Filter = LoadCase_Filter()) {
+    override fun toString(): String = "LoadCase_Query"
 }
 
-class FindAllCaseQuery() {
-    override fun toString(): String = "LoadAllCaseQuery"
+class FindAllCase_Query() {
+    override fun toString(): String = "LoadAllCase_Query"
 }
 
-data class CaseFetchOneSummary(@Id var caseId : UUID? = null) {
+data class Case_FetchOneSummary(@Id var case_Id : UUID? = null) {
 }
 
 

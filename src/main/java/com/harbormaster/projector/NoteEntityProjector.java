@@ -407,14 +407,14 @@ public class NoteEntityProjector implements EntityProjector<Note>{
      * Assign a Case
      * 
      * @param	parentId	UUID
-     * @param	assignment 	Case 
+     * @param	assignment 	Case_ 
      * @return	Note
      */
-    public Note assignCase( UUID parentId, Case assignment ) {
+    public Note assignCase( UUID parentId, Case_ assignment ) {
 	    LOGGER.info("assigning Case as " + assignment.toString() );
 
 	    Note parentEntity = repository.findById( parentId ).get();
-	    assignment = registry.project( Case.class, assignment.getCaseId());
+	    assignment = registry.project( Case_.class, assignment.getCase_Id());
 
 	    // ------------------------------------------
 		// assign the Case to the parent entity

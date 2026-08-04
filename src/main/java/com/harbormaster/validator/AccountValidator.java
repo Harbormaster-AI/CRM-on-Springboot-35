@@ -345,7 +345,7 @@ public class AccountValidator {
 		Assert.notNull( command, "RemoveCasesFromAccountCommand should not be null" );
 		Assert.notNull( command.getAccountId(), "RemoveCasesFromAccountCommand identifier should not be null" );
 		Assert.notNull( command.getRemoveFrom(), "RemoveCasesFromAccountCommand removeFrom attribute should not be null" );
-		Assert.notNull( command.getRemoveFrom().getCaseId(), "RemoveCasesFromAccountCommand removeFrom attribubte identifier should not be null" );
+		Assert.notNull( command.getRemoveFrom().getCase_Id(), "RemoveCasesFromAccountCommand removeFrom attribubte identifier should not be null" );
 	}
 	
 	/**

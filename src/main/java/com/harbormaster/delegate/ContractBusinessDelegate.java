@@ -511,7 +511,7 @@ extends BaseBusinessDelegate {
 	}
 
     /**
-     * add Case to Cases 
+     * add Case_ to Cases 
      * @param		command AssignCasesToContractCommand
      * @exception	ProcessingException
      */     
@@ -528,7 +528,7 @@ extends BaseBusinessDelegate {
 	    	// --------------------------------------    	    	
 	    	projector.addToCases(command.getContractId(), command.getAddTo());		}
 		catch( Exception exc ) {
-			final String msg = "Failed to add a Case as Cases to Contract" ; 
+			final String msg = "Failed to add a Case_ as Cases to Contract" ; 
 			LOGGER.log( Level.WARNING, msg, exc );
 			throw new ProcessingException( msg, exc );
 		}
@@ -536,7 +536,7 @@ extends BaseBusinessDelegate {
 	}
 
     /**
-     * remove Case from Cases
+     * remove Case_ from Cases
      * @param		command RemoveCasesFromContractCommand
      * @exception	ProcessingException
      */     	

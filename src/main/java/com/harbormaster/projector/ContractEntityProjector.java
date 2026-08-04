@@ -356,11 +356,11 @@ public class ContractEntityProjector implements EntityProjector<Contract>{
      * @param	addTo		childType
      * @return	Contract
      */
-    public Contract addToCases( UUID parentId, Case addTo ) {
+    public Contract addToCases( UUID parentId, Case_ addTo ) {
 	    LOGGER.info("handling AssignCasesToContractEvent - " );
 	    
 	    Contract parentEntity = repository.findById(parentId).get();
-	    Case child = registry.project( Case.class, addTo.getCaseId());
+	    Case_ child = registry.project( Case_.class, addTo.getCase_Id());
 	    
 	    parentEntity.getCases().add( child );
 
@@ -380,11 +380,11 @@ public class ContractEntityProjector implements EntityProjector<Contract>{
      * @param	removeFrom	childType
      * @return	Contract
      */
-	public Contract removeFromCases( UUID parentId, Case removeFrom ) {
+	public Contract removeFromCases( UUID parentId, Case_ removeFrom ) {
 	    LOGGER.info("handling RemoveCasesFromContractEvent " );
 	
 	    Contract parentEntity = repository.findById(parentId).get();
-	    Case child = registry.project( Case.class, removeFrom.getCaseId());
+	    Case_ child = registry.project( Case_.class, removeFrom.getCase_Id());
 	    
 	    parentEntity.getCases().remove( child );
 	

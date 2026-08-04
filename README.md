@@ -41,7 +41,7 @@ QuoteLineItem
 Order
 OrderItem
 Contract
-Case
+Case_
 Activity
 Campaign
 CampaignMember

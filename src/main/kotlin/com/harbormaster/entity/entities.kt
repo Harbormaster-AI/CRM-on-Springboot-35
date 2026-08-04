@@ -77,7 +77,7 @@ data class User(
     @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "ownedAccounts") var ownedAccounts:  Set<Account>? = null,
     @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "ownedLeads") var ownedLeads:  Set<Lead>? = null,
     @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "ownedOpportunities") var ownedOpportunities:  Set<Opportunity>? = null,
-    @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "ownedCases") var ownedCases:  Set<Case>? = null,
+    @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "ownedCases") var ownedCases:  Set<Case_>? = null,
     @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "quotes") var quotes:  Set<Quote>? = null,
     @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "orders") var orders:  Set<Order>? = null,
     @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "contracts") var contracts:  Set<Contract>? = null,
@@ -94,7 +94,7 @@ data class Team(
     @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "users") var users:  Set<User>? = null,
     @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "accounts") var accounts:  Set<Account>? = null,
     @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "opportunities") var opportunities:  Set<Opportunity>? = null,
-    @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "cases") var cases:  Set<Case>? = null,
+    @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "cases") var cases:  Set<Case_>? = null,
     @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "campaigns") var campaigns:  Set<Campaign>? = null,
     @Enumerated(EnumType.STRING) var teamType: TeamType? = null
 )
@@ -148,7 +148,7 @@ data class Account(
     @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "childAccounts") var childAccounts:  Set<Account>? = null,
     @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "contacts") var contacts:  Set<Contact>? = null,
     @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "opportunities") var opportunities:  Set<Opportunity>? = null,
-    @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "cases") var cases:  Set<Case>? = null,
+    @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "cases") var cases:  Set<Case_>? = null,
     @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "owner") var owner: User? = null,
     @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "territory") var territory: Territory? = null,
     @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "activities") var activities:  Set<Activity>? = null,
@@ -197,7 +197,7 @@ data class Contact(
     @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "owner") var owner: User? = null,
     @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "activities") var activities:  Set<Activity>? = null,
     @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "opportunities") var opportunities:  Set<Opportunity>? = null,
-    @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "cases") var cases:  Set<Case>? = null,
+    @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "cases") var cases:  Set<Case_>? = null,
     @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "campaigns") var campaigns:  Set<Campaign>? = null,
     @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "notes") var notes:  Set<Note>? = null,
     @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "emailMessages") var emailMessages:  Set<EmailMessage>? = null,
@@ -476,13 +476,13 @@ data class Contract(
     @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "account") var account: Account? = null,
     @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "owner") var owner: User? = null,
     @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "orders") var orders:  Set<Order>? = null,
-    @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "cases") var cases:  Set<Case>? = null,
+    @OneToMany(fetch = FetchType.EAGER) @JoinColumn(name = "cases") var cases:  Set<Case_>? = null,
     @Enumerated(EnumType.STRING) var status: ContractStatus? = null
 )
 
 @Entity
-data class Case(
-    @Id var caseId: UUID? = null,
+data class Case_(
+    @Id var case_Id: UUID? = null,
     var caseNumber: String? = null,
     var subject: String? = null,
     var description: String? = null,
@@ -516,7 +516,7 @@ data class Activity(
     @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "contact") var contact: Contact? = null,
     @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "lead") var lead: Lead? = null,
     @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "opportunity") var opportunity: Opportunity? = null,
-    @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "case") var case: Case? = null,
+    @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "case") var case: Case_? = null,
     @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "campaign") var campaign: Campaign? = null,
     @Enumerated(EnumType.STRING) var activityType: ActivityType? = null,
     @Enumerated(EnumType.STRING) var status: ActivityStatus? = null,
@@ -581,7 +581,7 @@ data class Note(
     @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "account") var account: Account? = null,
     @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "contact") var contact: Contact? = null,
     @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "opportunity") var opportunity: Opportunity? = null,
-    @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "case") var case: Case? = null,
+    @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "case") var case: Case_? = null,
     @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "lead") var lead: Lead? = null
 )
 
@@ -597,7 +597,7 @@ data class EmailMessage(
     @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "account") var account: Account? = null,
     @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "contact") var contact: Contact? = null,
     @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "lead") var lead: Lead? = null,
-    @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "case") var case: Case? = null,
+    @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "case") var case: Case_? = null,
     @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "opportunity") var opportunity: Opportunity? = null,
     @OneToOne(fetch = FetchType.EAGER) @JoinColumn(name = "campaign") var campaign: Campaign? = null,
     @Enumerated(EnumType.STRING) var direction: EmailDirection? = null,

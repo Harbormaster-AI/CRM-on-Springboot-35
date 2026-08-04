@@ -403,11 +403,11 @@ public class ContactEntityProjector implements EntityProjector<Contact>{
      * @param	addTo		childType
      * @return	Contact
      */
-    public Contact addToCases( UUID parentId, Case addTo ) {
+    public Contact addToCases( UUID parentId, Case_ addTo ) {
 	    LOGGER.info("handling AssignCasesToContactEvent - " );
 	    
 	    Contact parentEntity = repository.findById(parentId).get();
-	    Case child = registry.project( Case.class, addTo.getCaseId());
+	    Case_ child = registry.project( Case_.class, addTo.getCase_Id());
 	    
 	    parentEntity.getCases().add( child );
 
@@ -427,11 +427,11 @@ public class ContactEntityProjector implements EntityProjector<Contact>{
      * @param	removeFrom	childType
      * @return	Contact
      */
-	public Contact removeFromCases( UUID parentId, Case removeFrom ) {
+	public Contact removeFromCases( UUID parentId, Case_ removeFrom ) {
 	    LOGGER.info("handling RemoveCasesFromContactEvent " );
 	
 	    Contact parentEntity = repository.findById(parentId).get();
-	    Case child = registry.project( Case.class, removeFrom.getCaseId());
+	    Case_ child = registry.project( Case_.class, removeFrom.getCase_Id());
 	    
 	    parentEntity.getCases().remove( child );
 	

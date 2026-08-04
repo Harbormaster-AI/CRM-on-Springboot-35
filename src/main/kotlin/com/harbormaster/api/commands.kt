@@ -133,7 +133,7 @@ data class UpdateUserCommand(
     var ownedAccounts:  Set<Account>? = null,
     var ownedLeads:  Set<Lead>? = null,
     var ownedOpportunities:  Set<Opportunity>? = null,
-    var ownedCases:  Set<Case>? = null,
+    var ownedCases:  Set<Case_>? = null,
     var quotes:  Set<Quote>? = null,
     var orders:  Set<Order>? = null,
     var contracts:  Set<Contract>? = null,
@@ -159,8 +159,8 @@ data class AssignOwnedLeadsToUserCommand(@Id  val userId: UUID, val addTo: Lead 
 data class RemoveOwnedLeadsFromUserCommand(@Id  val userId: UUID, val removeFrom: Lead )
 data class AssignOwnedOpportunitiesToUserCommand(@Id  val userId: UUID, val addTo: Opportunity )
 data class RemoveOwnedOpportunitiesFromUserCommand(@Id  val userId: UUID, val removeFrom: Opportunity )
-data class AssignOwnedCasesToUserCommand(@Id  val userId: UUID, val addTo: Case )
-data class RemoveOwnedCasesFromUserCommand(@Id  val userId: UUID, val removeFrom: Case )
+data class AssignOwnedCasesToUserCommand(@Id  val userId: UUID, val addTo: Case_ )
+data class RemoveOwnedCasesFromUserCommand(@Id  val userId: UUID, val removeFrom: Case_ )
 data class AssignQuotesToUserCommand(@Id  val userId: UUID, val addTo: Quote )
 data class RemoveQuotesFromUserCommand(@Id  val userId: UUID, val removeFrom: Quote )
 data class AssignOrdersToUserCommand(@Id  val userId: UUID, val addTo: Order )
@@ -185,7 +185,7 @@ data class UpdateTeamCommand(
     var users:  Set<User>? = null,
     var accounts:  Set<Account>? = null,
     var opportunities:  Set<Opportunity>? = null,
-    var cases:  Set<Case>? = null,
+    var cases:  Set<Case_>? = null,
     var campaigns:  Set<Campaign>? = null,
     @Enumerated(EnumType.STRING) var teamType: TeamType? = null
 )
@@ -203,8 +203,8 @@ data class AssignAccountsToTeamCommand(@Id  val teamId: UUID, val addTo: Account
 data class RemoveAccountsFromTeamCommand(@Id  val teamId: UUID, val removeFrom: Account )
 data class AssignOpportunitiesToTeamCommand(@Id  val teamId: UUID, val addTo: Opportunity )
 data class RemoveOpportunitiesFromTeamCommand(@Id  val teamId: UUID, val removeFrom: Opportunity )
-data class AssignCasesToTeamCommand(@Id  val teamId: UUID, val addTo: Case )
-data class RemoveCasesFromTeamCommand(@Id  val teamId: UUID, val removeFrom: Case )
+data class AssignCasesToTeamCommand(@Id  val teamId: UUID, val addTo: Case_ )
+data class RemoveCasesFromTeamCommand(@Id  val teamId: UUID, val removeFrom: Case_ )
 data class AssignCampaignsToTeamCommand(@Id  val teamId: UUID, val addTo: Campaign )
 data class RemoveCampaignsFromTeamCommand(@Id  val teamId: UUID, val removeFrom: Campaign )
 
@@ -314,7 +314,7 @@ data class UpdateAccountCommand(
     var childAccounts:  Set<Account>? = null,
     var contacts:  Set<Contact>? = null,
     var opportunities:  Set<Opportunity>? = null,
-    var cases:  Set<Case>? = null,
+    var cases:  Set<Case_>? = null,
     var owner: User? = null,
     var territory: Territory? = null,
     var activities:  Set<Activity>? = null,
@@ -347,8 +347,8 @@ data class AssignContactsToAccountCommand(@Id  val accountId: UUID, val addTo: C
 data class RemoveContactsFromAccountCommand(@Id  val accountId: UUID, val removeFrom: Contact )
 data class AssignOpportunitiesToAccountCommand(@Id  val accountId: UUID, val addTo: Opportunity )
 data class RemoveOpportunitiesFromAccountCommand(@Id  val accountId: UUID, val removeFrom: Opportunity )
-data class AssignCasesToAccountCommand(@Id  val accountId: UUID, val addTo: Case )
-data class RemoveCasesFromAccountCommand(@Id  val accountId: UUID, val removeFrom: Case )
+data class AssignCasesToAccountCommand(@Id  val accountId: UUID, val addTo: Case_ )
+data class RemoveCasesFromAccountCommand(@Id  val accountId: UUID, val removeFrom: Case_ )
 data class AssignActivitiesToAccountCommand(@Id  val accountId: UUID, val addTo: Activity )
 data class RemoveActivitiesFromAccountCommand(@Id  val accountId: UUID, val removeFrom: Activity )
 data class AssignCampaignsToAccountCommand(@Id  val accountId: UUID, val addTo: Campaign )
@@ -432,7 +432,7 @@ data class UpdateContactCommand(
     var owner: User? = null,
     var activities:  Set<Activity>? = null,
     var opportunities:  Set<Opportunity>? = null,
-    var cases:  Set<Case>? = null,
+    var cases:  Set<Case_>? = null,
     var campaigns:  Set<Campaign>? = null,
     var notes:  Set<Note>? = null,
     var emailMessages:  Set<EmailMessage>? = null,
@@ -454,8 +454,8 @@ data class AssignActivitiesToContactCommand(@Id  val contactId: UUID, val addTo:
 data class RemoveActivitiesFromContactCommand(@Id  val contactId: UUID, val removeFrom: Activity )
 data class AssignOpportunitiesToContactCommand(@Id  val contactId: UUID, val addTo: Opportunity )
 data class RemoveOpportunitiesFromContactCommand(@Id  val contactId: UUID, val removeFrom: Opportunity )
-data class AssignCasesToContactCommand(@Id  val contactId: UUID, val addTo: Case )
-data class RemoveCasesFromContactCommand(@Id  val contactId: UUID, val removeFrom: Case )
+data class AssignCasesToContactCommand(@Id  val contactId: UUID, val addTo: Case_ )
+data class RemoveCasesFromContactCommand(@Id  val contactId: UUID, val removeFrom: Case_ )
 data class AssignCampaignsToContactCommand(@Id  val contactId: UUID, val addTo: Campaign )
 data class RemoveCampaignsFromContactCommand(@Id  val contactId: UUID, val removeFrom: Campaign )
 data class AssignNotesToContactCommand(@Id  val contactId: UUID, val addTo: Note )
@@ -1130,7 +1130,7 @@ data class UpdateContractCommand(
     var account: Account? = null,
     var owner: User? = null,
     var orders:  Set<Order>? = null,
-    var cases:  Set<Case>? = null,
+    var cases:  Set<Case_>? = null,
     @Enumerated(EnumType.STRING) var status: ContractStatus? = null
 )
 
@@ -1147,13 +1147,13 @@ data class UnAssignOwnerFromContractCommand(@Id  val contractId: UUID )
 // multiple association commands
 data class AssignOrdersToContractCommand(@Id  val contractId: UUID, val addTo: Order )
 data class RemoveOrdersFromContractCommand(@Id  val contractId: UUID, val removeFrom: Order )
-data class AssignCasesToContractCommand(@Id  val contractId: UUID, val addTo: Case )
-data class RemoveCasesFromContractCommand(@Id  val contractId: UUID, val removeFrom: Case )
+data class AssignCasesToContractCommand(@Id  val contractId: UUID, val addTo: Case_ )
+data class RemoveCasesFromContractCommand(@Id  val contractId: UUID, val removeFrom: Case_ )
 
 
-// Case Commands
-data class CreateCaseCommand(
-    @Id var caseId: UUID? = null,
+// Case_ Commands
+data class CreateCase_Command(
+    @Id var case_Id: UUID? = null,
     var caseNumber: String? = null,
     var subject: String? = null,
     var description: String? = null,
@@ -1164,8 +1164,8 @@ data class CreateCaseCommand(
     @Enumerated(EnumType.STRING) var severity: CaseSeverity? = null
 )
 
-data class UpdateCaseCommand(
-    @Id var caseId: UUID? = null,
+data class UpdateCase_Command(
+    @Id var case_Id: UUID? = null,
     var caseNumber: String? = null,
     var subject: String? = null,
     var description: String? = null,
@@ -1185,29 +1185,29 @@ data class UpdateCaseCommand(
     @Enumerated(EnumType.STRING) var severity: CaseSeverity? = null
 )
 
-data class DeleteCaseCommand(@Id  var caseId: UUID? = null)
+data class DeleteCase_Command(@Id  var case_Id: UUID? = null)
 
 // single association commands
-data class AssignOrganizationToCaseCommand(@Id  val caseId: UUID, val assignment: Organization )
-data class UnAssignOrganizationFromCaseCommand(@Id  val caseId: UUID )
-data class AssignAccountToCaseCommand(@Id  val caseId: UUID, val assignment: Account )
-data class UnAssignAccountFromCaseCommand(@Id  val caseId: UUID )
-data class AssignContactToCaseCommand(@Id  val caseId: UUID, val assignment: Contact )
-data class UnAssignContactFromCaseCommand(@Id  val caseId: UUID )
-data class AssignOwnerToCaseCommand(@Id  val caseId: UUID, val assignment: User )
-data class UnAssignOwnerFromCaseCommand(@Id  val caseId: UUID )
-data class AssignTeamToCaseCommand(@Id  val caseId: UUID, val assignment: Team )
-data class UnAssignTeamFromCaseCommand(@Id  val caseId: UUID )
+data class AssignOrganizationToCase_Command(@Id  val case_Id: UUID, val assignment: Organization )
+data class UnAssignOrganizationFromCase_Command(@Id  val case_Id: UUID )
+data class AssignAccountToCase_Command(@Id  val case_Id: UUID, val assignment: Account )
+data class UnAssignAccountFromCase_Command(@Id  val case_Id: UUID )
+data class AssignContactToCase_Command(@Id  val case_Id: UUID, val assignment: Contact )
+data class UnAssignContactFromCase_Command(@Id  val case_Id: UUID )
+data class AssignOwnerToCase_Command(@Id  val case_Id: UUID, val assignment: User )
+data class UnAssignOwnerFromCase_Command(@Id  val case_Id: UUID )
+data class AssignTeamToCase_Command(@Id  val case_Id: UUID, val assignment: Team )
+data class UnAssignTeamFromCase_Command(@Id  val case_Id: UUID )
 
 // multiple association commands
-data class AssignActivitiesToCaseCommand(@Id  val caseId: UUID, val addTo: Activity )
-data class RemoveActivitiesFromCaseCommand(@Id  val caseId: UUID, val removeFrom: Activity )
-data class AssignCaseCommentsToCaseCommand(@Id  val caseId: UUID, val addTo: Note )
-data class RemoveCaseCommentsFromCaseCommand(@Id  val caseId: UUID, val removeFrom: Note )
-data class AssignEmailsToCaseCommand(@Id  val caseId: UUID, val addTo: EmailMessage )
-data class RemoveEmailsFromCaseCommand(@Id  val caseId: UUID, val removeFrom: EmailMessage )
-data class AssignRelatedOpportunitiesToCaseCommand(@Id  val caseId: UUID, val addTo: Opportunity )
-data class RemoveRelatedOpportunitiesFromCaseCommand(@Id  val caseId: UUID, val removeFrom: Opportunity )
+data class AssignActivitiesToCase_Command(@Id  val case_Id: UUID, val addTo: Activity )
+data class RemoveActivitiesFromCase_Command(@Id  val case_Id: UUID, val removeFrom: Activity )
+data class AssignCaseCommentsToCase_Command(@Id  val case_Id: UUID, val addTo: Note )
+data class RemoveCaseCommentsFromCase_Command(@Id  val case_Id: UUID, val removeFrom: Note )
+data class AssignEmailsToCase_Command(@Id  val case_Id: UUID, val addTo: EmailMessage )
+data class RemoveEmailsFromCase_Command(@Id  val case_Id: UUID, val removeFrom: EmailMessage )
+data class AssignRelatedOpportunitiesToCase_Command(@Id  val case_Id: UUID, val addTo: Opportunity )
+data class RemoveRelatedOpportunitiesFromCase_Command(@Id  val case_Id: UUID, val removeFrom: Opportunity )
 
 
 // Activity Commands
@@ -1236,7 +1236,7 @@ data class UpdateActivityCommand(
     var contact: Contact? = null,
     var lead: Lead? = null,
     var opportunity: Opportunity? = null,
-    var case: Case? = null,
+    var case: Case_? = null,
     var campaign: Campaign? = null,
     @Enumerated(EnumType.STRING) var activityType: ActivityType? = null,
     @Enumerated(EnumType.STRING) var status: ActivityStatus? = null,
@@ -1258,7 +1258,7 @@ data class AssignLeadToActivityCommand(@Id  val activityId: UUID, val assignment
 data class UnAssignLeadFromActivityCommand(@Id  val activityId: UUID )
 data class AssignOpportunityToActivityCommand(@Id  val activityId: UUID, val assignment: Opportunity )
 data class UnAssignOpportunityFromActivityCommand(@Id  val activityId: UUID )
-data class AssignCaseToActivityCommand(@Id  val activityId: UUID, val assignment: Case )
+data class AssignCaseToActivityCommand(@Id  val activityId: UUID, val assignment: Case_ )
 data class UnAssignCaseFromActivityCommand(@Id  val activityId: UUID )
 data class AssignCampaignToActivityCommand(@Id  val activityId: UUID, val assignment: Campaign )
 data class UnAssignCampaignFromActivityCommand(@Id  val activityId: UUID )
@@ -1403,7 +1403,7 @@ data class UpdateNoteCommand(
     var account: Account? = null,
     var contact: Contact? = null,
     var opportunity: Opportunity? = null,
-    var case: Case? = null,
+    var case: Case_? = null,
     var lead: Lead? = null
 )
 
@@ -1420,7 +1420,7 @@ data class AssignContactToNoteCommand(@Id  val noteId: UUID, val assignment: Con
 data class UnAssignContactFromNoteCommand(@Id  val noteId: UUID )
 data class AssignOpportunityToNoteCommand(@Id  val noteId: UUID, val assignment: Opportunity )
 data class UnAssignOpportunityFromNoteCommand(@Id  val noteId: UUID )
-data class AssignCaseToNoteCommand(@Id  val noteId: UUID, val assignment: Case )
+data class AssignCaseToNoteCommand(@Id  val noteId: UUID, val assignment: Case_ )
 data class UnAssignCaseFromNoteCommand(@Id  val noteId: UUID )
 data class AssignLeadToNoteCommand(@Id  val noteId: UUID, val assignment: Lead )
 data class UnAssignLeadFromNoteCommand(@Id  val noteId: UUID )
@@ -1450,7 +1450,7 @@ data class UpdateEmailMessageCommand(
     var account: Account? = null,
     var contact: Contact? = null,
     var lead: Lead? = null,
-    var case: Case? = null,
+    var case: Case_? = null,
     var opportunity: Opportunity? = null,
     var campaign: Campaign? = null,
     @Enumerated(EnumType.STRING) var direction: EmailDirection? = null,
@@ -1470,7 +1470,7 @@ data class AssignContactToEmailMessageCommand(@Id  val emailMessageId: UUID, val
 data class UnAssignContactFromEmailMessageCommand(@Id  val emailMessageId: UUID )
 data class AssignLeadToEmailMessageCommand(@Id  val emailMessageId: UUID, val assignment: Lead )
 data class UnAssignLeadFromEmailMessageCommand(@Id  val emailMessageId: UUID )
-data class AssignCaseToEmailMessageCommand(@Id  val emailMessageId: UUID, val assignment: Case )
+data class AssignCaseToEmailMessageCommand(@Id  val emailMessageId: UUID, val assignment: Case_ )
 data class UnAssignCaseFromEmailMessageCommand(@Id  val emailMessageId: UUID )
 data class AssignOpportunityToEmailMessageCommand(@Id  val emailMessageId: UUID, val assignment: Opportunity )
 data class UnAssignOpportunityFromEmailMessageCommand(@Id  val emailMessageId: UUID )

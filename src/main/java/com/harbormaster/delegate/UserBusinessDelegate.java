@@ -623,7 +623,7 @@ extends BaseBusinessDelegate {
 	}
 
     /**
-     * add Case to OwnedCases 
+     * add Case_ to OwnedCases 
      * @param		command AssignOwnedCasesToUserCommand
      * @exception	ProcessingException
      */     
@@ -640,7 +640,7 @@ extends BaseBusinessDelegate {
 	    	// --------------------------------------    	    	
 	    	projector.addToOwnedCases(command.getUserId(), command.getAddTo());		}
 		catch( Exception exc ) {
-			final String msg = "Failed to add a Case as OwnedCases to User" ; 
+			final String msg = "Failed to add a Case_ as OwnedCases to User" ; 
 			LOGGER.log( Level.WARNING, msg, exc );
 			throw new ProcessingException( msg, exc );
 		}
@@ -648,7 +648,7 @@ extends BaseBusinessDelegate {
 	}
 
     /**
-     * remove Case from OwnedCases
+     * remove Case_ from OwnedCases
      * @param		command RemoveOwnedCasesFromUserCommand
      * @exception	ProcessingException
      */     	

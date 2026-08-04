@@ -59,7 +59,7 @@ public class BaseTest
 		    new OrderTest().setHandler(logHandler).testCRUD();
 		    new OrderItemTest().setHandler(logHandler).testCRUD();
 		    new ContractTest().setHandler(logHandler).testCRUD();
-		    new CaseTest().setHandler(logHandler).testCRUD();
+		    new Case_Test().setHandler(logHandler).testCRUD();
 		    new ActivityTest().setHandler(logHandler).testCRUD();
 		    new CampaignTest().setHandler(logHandler).testCRUD();
 		    new CampaignMemberTest().setHandler(logHandler).testCRUD();

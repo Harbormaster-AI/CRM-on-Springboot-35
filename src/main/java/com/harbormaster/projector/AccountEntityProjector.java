@@ -501,11 +501,11 @@ public class AccountEntityProjector implements EntityProjector<Account>{
      * @param	addTo		childType
      * @return	Account
      */
-    public Account addToCases( UUID parentId, Case addTo ) {
+    public Account addToCases( UUID parentId, Case_ addTo ) {
 	    LOGGER.info("handling AssignCasesToAccountEvent - " );
 	    
 	    Account parentEntity = repository.findById(parentId).get();
-	    Case child = registry.project( Case.class, addTo.getCaseId());
+	    Case_ child = registry.project( Case_.class, addTo.getCase_Id());
 	    
 	    parentEntity.getCases().add( child );
 
@@ -525,11 +525,11 @@ public class AccountEntityProjector implements EntityProjector<Account>{
      * @param	removeFrom	childType
      * @return	Account
      */
-	public Account removeFromCases( UUID parentId, Case removeFrom ) {
+	public Account removeFromCases( UUID parentId, Case_ removeFrom ) {
 	    LOGGER.info("handling RemoveCasesFromAccountEvent " );
 	
 	    Account parentEntity = repository.findById(parentId).get();
-	    Case child = registry.project( Case.class, removeFrom.getCaseId());
+	    Case_ child = registry.project( Case_.class, removeFrom.getCase_Id());
 	    
 	    parentEntity.getCases().remove( child );
 	

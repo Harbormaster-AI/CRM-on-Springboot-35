@@ -637,7 +637,7 @@ extends BaseBusinessDelegate {
 		    
 		}
         catch( Throwable exc ) {
-			final String msg = "Failed to get Case using id " + command.getActivityId();
+			final String msg = "Failed to get Case_ using id " + command.getActivityId();
 			LOGGER.log( Level.WARNING,  msg );
 			throw new ProcessingException( msg, exc );
         }

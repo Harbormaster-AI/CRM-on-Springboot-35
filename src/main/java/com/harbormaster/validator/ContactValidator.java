@@ -280,7 +280,7 @@ public class ContactValidator {
 		Assert.notNull( command, "RemoveCasesFromContactCommand should not be null" );
 		Assert.notNull( command.getContactId(), "RemoveCasesFromContactCommand identifier should not be null" );
 		Assert.notNull( command.getRemoveFrom(), "RemoveCasesFromContactCommand removeFrom attribute should not be null" );
-		Assert.notNull( command.getRemoveFrom().getCaseId(), "RemoveCasesFromContactCommand removeFrom attribubte identifier should not be null" );
+		Assert.notNull( command.getRemoveFrom().getCase_Id(), "RemoveCasesFromContactCommand removeFrom attribubte identifier should not be null" );
 	}
 	
 	/**

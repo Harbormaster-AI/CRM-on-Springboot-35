@@ -315,7 +315,7 @@ public class UserValidator {
 		Assert.notNull( command, "RemoveOwnedCasesFromUserCommand should not be null" );
 		Assert.notNull( command.getUserId(), "RemoveOwnedCasesFromUserCommand identifier should not be null" );
 		Assert.notNull( command.getRemoveFrom(), "RemoveOwnedCasesFromUserCommand removeFrom attribute should not be null" );
-		Assert.notNull( command.getRemoveFrom().getCaseId(), "RemoveOwnedCasesFromUserCommand removeFrom attribubte identifier should not be null" );
+		Assert.notNull( command.getRemoveFrom().getCase_Id(), "RemoveOwnedCasesFromUserCommand removeFrom attribubte identifier should not be null" );
 	}
 	
 	/**

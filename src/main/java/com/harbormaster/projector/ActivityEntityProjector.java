@@ -458,14 +458,14 @@ public class ActivityEntityProjector implements EntityProjector<Activity>{
      * Assign a Case
      * 
      * @param	parentId	UUID
-     * @param	assignment 	Case 
+     * @param	assignment 	Case_ 
      * @return	Activity
      */
-    public Activity assignCase( UUID parentId, Case assignment ) {
+    public Activity assignCase( UUID parentId, Case_ assignment ) {
 	    LOGGER.info("assigning Case as " + assignment.toString() );
 
 	    Activity parentEntity = repository.findById( parentId ).get();
-	    assignment = registry.project( Case.class, assignment.getCaseId());
+	    assignment = registry.project( Case_.class, assignment.getCase_Id());
 
 	    // ------------------------------------------
 		// assign the Case to the parent entity

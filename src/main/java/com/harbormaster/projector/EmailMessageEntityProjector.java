@@ -407,14 +407,14 @@ public class EmailMessageEntityProjector implements EntityProjector<EmailMessage
      * Assign a Case
      * 
      * @param	parentId	UUID
-     * @param	assignment 	Case 
+     * @param	assignment 	Case_ 
      * @return	EmailMessage
      */
-    public EmailMessage assignCase( UUID parentId, Case assignment ) {
+    public EmailMessage assignCase( UUID parentId, Case_ assignment ) {
 	    LOGGER.info("assigning Case as " + assignment.toString() );
 
 	    EmailMessage parentEntity = repository.findById( parentId ).get();
-	    assignment = registry.project( Case.class, assignment.getCaseId());
+	    assignment = registry.project( Case_.class, assignment.getCase_Id());
 
 	    // ------------------------------------------
 		// assign the Case to the parent entity
